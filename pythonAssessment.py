@@ -10,10 +10,11 @@ def count_specific_word(text, word):
     count = 0
     index = 0
 
-    # Using a while loop
     while index < len(words):
         if words[index] == word.lower():
             count += 1
+        else:
+            pass
 
         index += 1
 
@@ -24,14 +25,16 @@ def count_specific_word(text, word):
 def identify_most_common_word(text):
     if not text.strip():
         return None
+    else:
+        words = re.findall(r"\b[\w']+\b", text.lower())
 
-    words = re.findall(r"\b[\w']+\b", text.lower())
+        word_counts = Counter(words)
+        most_common = word_counts.most_common(1)
 
-    word_counts = Counter(words)
-
-    most_common = word_counts.most_common(1)
-
-    return most_common[0][0] if most_common else None
+        if most_common:
+            return most_common[0][0]
+        else:
+            return None
 
 
 # 3. Calculate average word length
@@ -40,39 +43,36 @@ def calculate_average_word_length(text):
 
     if not words:
         return 0
+    else:
+        total_length = 0
 
-    total_length = 0
+        for word in words:
+            total_length += len(word)
 
-    # Using a for loop
-    for word in words:
-        total_length += len(word)
+        average_length = total_length / len(words)
 
-    average_length = total_length / len(words)
-
-    return float(average_length)
+        return float(average_length)
 
 
 # 4. Count paragraphs
 def count_paragraphs(text):
     if not text.strip():
         return 1
-
-    paragraphs = re.split(r"\n\s*\n", text.strip())
-
-    return len(paragraphs)
+    else:
+        paragraphs = re.split(r"\n\s*\n", text.strip())
+        return len(paragraphs)
 
 
 # 5. Count sentences
 def count_sentences(text):
     if not text.strip():
         return 1
+    else:
+        sentences = re.findall(r"[.!?]+", text)
+        return len(sentences)
 
-    sentences = re.findall(r"[.!?]+", text)
 
-    return len(sentences)
-
-
-# Run the article analysis when the file is executed directly
+# Main program
 def main():
     with open("news_article.txt", "r", encoding="utf-8") as file:
         article = file.read()
