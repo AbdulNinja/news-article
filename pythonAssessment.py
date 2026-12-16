@@ -8,10 +8,14 @@ def count_specific_word(text, word):
     words = re.findall(r"\b[\w']+\b", text.lower())
 
     count = 0
+    index = 0
 
-    for item in words:
-        if item == word.lower():
+    # Using a while loop
+    while index < len(words):
+        if words[index] == word.lower():
             count += 1
+
+        index += 1
 
     return count
 
@@ -37,7 +41,11 @@ def calculate_average_word_length(text):
     if not words:
         return 0
 
-    total_length = sum(len(word) for word in words)
+    total_length = 0
+
+    # Using a for loop
+    for word in words:
+        total_length += len(word)
 
     average_length = total_length / len(words)
 
@@ -64,7 +72,7 @@ def count_sentences(text):
     return len(sentences)
 
 
-# Main program
+# Run the article analysis when the file is executed directly
 def main():
     with open("news_article.txt", "r", encoding="utf-8") as file:
         article = file.read()
@@ -75,23 +83,12 @@ def main():
     print("=" * 30)
 
     print("Specific word:", search_word)
-
-    print("Word occurrences:",
-          count_specific_word(article, search_word))
-
-    print("Most common word:",
-          identify_most_common_word(article))
-
-    print("Average word length:",
-          calculate_average_word_length(article))
-
-    print("Number of paragraphs:",
-          count_paragraphs(article))
-
-    print("Number of sentences:",
-          count_sentences(article))
+    print("Word occurrences:", count_specific_word(article, search_word))
+    print("Most common word:", identify_most_common_word(article))
+    print("Average word length:", calculate_average_word_length(article))
+    print("Number of paragraphs:", count_paragraphs(article))
+    print("Number of sentences:", count_sentences(article))
 
 
-# Execute the program only when this file is run directly
 if __name__ == "__main__":
     main()

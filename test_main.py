@@ -1,5 +1,5 @@
 
-from main import (
+from pythonAssessment import (
     count_specific_word,
     identify_most_common_word,
     calculate_average_word_length,
